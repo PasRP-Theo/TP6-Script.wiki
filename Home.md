@@ -11,9 +11,9 @@ python TP6.py [cible] [-p] [-o fichier_sortie.txt]
 ```  
 
 #### Paramètres :  
-- `target`: L'adresse IP ou le nom de domaine cible. Par défaut : `8.8.8.8`.  
-- **`-p`** : Mode progressif, pour afficher les adresses IP au fur et à mesure.  
-- **`-o fichier_sortie.txt`** : Option pour enregistrer les résultats dans un fichier.  
+- `target`: L'adresse IP ou le nom de domaine et par défaut : 8.8.8.8.  
+- **`-p`** : Mode progressif afin d'afficher les adresses IP au fur et à mesure.  
+- **`-o fichier_sortie.txt`** : Enregistrement les résultats dans un fichier.  
 ---
 ### Vidéo de Démonstration  
 (https://www.youtube.com/watch?v=6-VAq7lSs7w&ab_channel=Th%C3%A9oMertens)
