@@ -6,26 +6,22 @@ import sys
 
 
 def run_traceroute(target, progressive, output_file):
-    """Execute a traceroute command and process its output."""
-    # Initialize the command for traceroute
+    """Exécute une commande traceroute et traite sa sortie."""
     command = ["traceroute", target]
 
-    # Open the output file if the option is provided
     file_handle = open(output_file, "w") if output_file else None
 
     try:
-        # Run traceroute with subprocess.Popen to enable progressive output
         process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
 
-        print("Starting traceroute...\n")
+        print("Démarrage de la commande traceroute...\n")
 
         for line in iter(process.stdout.readline, ""):
-            # Check if the line contains an IP address
             match = re.search(r"\((\d+\.\d+\.\d+\.\d+)\)", line)
             if match:
                 ip = match.group(1)
                 if progressive:
-                    print(ip)  # Display IP progressively
+                    print(ip)
                 if file_handle:
                     file_handle.write(ip + "\n")
 
@@ -33,8 +29,7 @@ def run_traceroute(target, progressive, output_file):
         process.wait()
 
         if not progressive:
-            # Re-read output to show the full list at the end if not progressive
-            print("\nTraceroute result:")
+            print("\nRésultat de traceroute :")
             if file_handle:
                 with open(output_file, "r") as output:
                     for line in output:
@@ -44,7 +39,7 @@ def run_traceroute(target, progressive, output_file):
                 print(process.stdout.strip())
 
     except FileNotFoundError:
-        print("Error: traceroute command not found. Make sure it is installed on your system.")
+        print("Erreur : commande traceroute introuvable. Assurez-vous qu'elle est installée sur votre système.")
 
     finally:
         if file_handle:
@@ -52,14 +47,13 @@ def run_traceroute(target, progressive, output_file):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Traceroute script with options for progressive output and file saving.")
-    parser.add_argument("target", help="The target URL or IP address for traceroute.", nargs="?", default="8.8.8.8")
-    parser.add_argument("-p", "--progressive", action="store_true", help="Display traceroute results progressively.")
-    parser.add_argument("-o", "--output-file", help="Specify a file to save the traceroute results.")
+    parser = argparse.ArgumentParser(description="Script traceroute avec options pour une sortie progressive et l'enregistrement dans un fichier.")
+    parser.add_argument("target", help="L'URL ou l'adresse IP cible pour traceroute.", nargs="?", default="8.8.8.8")
+    parser.add_argument("-p", "--progressive", action="store_true", help="Affiche les résultats de traceroute de manière progressive.")
+    parser.add_argument("-o", "--output-file", help="Spécifie un fichier pour enregistrer les résultats de traceroute.")
 
-    # Only modify sys.argv for tests in IDLE
-    if len(sys.argv) == 1:  # No arguments provided
-        print("No arguments provided. Using default values for testing in IDLE.\n")
+    if len(sys.argv) == 1:
+        print("Aucun argument fourni. Utilisation des valeurs par défaut pour les tests dans IDLE.\n")
         sys.argv = ["TP6.py", "example.com", "-p"]
 
     args = parser.parse_args()
