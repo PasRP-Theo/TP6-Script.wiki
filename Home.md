@@ -21,12 +21,9 @@ python TP6.py [cible] [-p] [-o fichier_sortie.txt]
 ---
 
 ### Utilisation de l’IA Générative  
-Ce script a été grandement optimisé et débogué grâce à l’utilisation de l'IA générative. L’IA a aidé à :  
-- **Améliorer la gestion des erreurs** et la robustesse du code.  
-  _Correction des erreurs de syntaxe, gestion des exceptions et validation des entrées._  
-- **Optimiser les processus de traitement des données** pour garantir une sortie plus propre et efficace.  
-  _Amélioration des algorithmes de traitement et de collecte des données de traceroute._  
-- **Proposer des améliorations sur la logique d’itération et la gestion des fichiers de sortie**.  
-  _Ajustement des itérations et gestion des fichiers de sortie pour éviter les erreurs._
+Ce script a été optimisé et de bugger grâce à l'IA. L’IA a aidé à :  
+- Améliorer la propreté du code.  
+- Optimiser le script.  
+- Debugger le script quand c'était nécessaire.  
 
-L'IA a permis de corriger et de structurer le code, assurant ainsi un fonctionnement sans bugs majeurs.
+
