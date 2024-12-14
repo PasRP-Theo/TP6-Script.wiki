@@ -52,7 +52,7 @@ def main():
     parser.add_argument("-o", "--output-file", help="Spécifie un fichier pour enregistrer les résultats de traceroute.")
 
     if len(sys.argv) == 1:
-        print("Aucun argument fourni. Utilisation des valeurs par défaut pour les tests dans IDLE.\n")
+        print("Aucun argument indiqué.\n")
         sys.argv = ["TP6.py", "example.com", "-p"]
 
     args = parser.parse_args()
