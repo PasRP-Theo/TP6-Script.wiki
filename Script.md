@@ -6,7 +6,6 @@ import sys
 
 
 def run_traceroute(target, progressive, output_file):
-    """Exécute une commande traceroute et traite sa sortie."""
     command = ["traceroute", target]
 
     file_handle = open(output_file, "w") if output_file else None
@@ -14,7 +13,7 @@ def run_traceroute(target, progressive, output_file):
     try:
         process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
 
-        print("Démarrage de la commande traceroute...\n")
+        print("Démarrage\n")
 
         for line in iter(process.stdout.readline, ""):
             match = re.search(r"\((\d+\.\d+\.\d+\.\d+)\)", line)
@@ -29,7 +28,7 @@ def run_traceroute(target, progressive, output_file):
         process.wait()
 
         if not progressive:
-            print("\nRésultat de traceroute :")
+            print("\nRésultat:")
             if file_handle:
                 with open(output_file, "r") as output:
                     for line in output:
@@ -39,7 +38,7 @@ def run_traceroute(target, progressive, output_file):
                 print(process.stdout.strip())
 
     except FileNotFoundError:
-        print("Erreur : commande traceroute introuvable. Assurez-vous qu'elle est installée sur votre système.")
+        print("Commande traceroute introuvable.")
 
     finally:
         if file_handle:
