@@ -47,9 +47,9 @@ def run_traceroute(target, progressive, output_file):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Script traceroute avec options pour une sortie progressive et l'enregistrement dans un fichier.")
-    parser.add_argument("target", help="L'URL ou l'adresse IP cible pour traceroute.", nargs="?", default="8.8.8.8")
-    parser.add_argument("-p", "--progressive", action="store_true", help="Affiche les résultats de traceroute de manière progressive.")
+    parser = argparse.ArgumentParser(description="Script traceroute")
+    parser.add_argument("target", help="L'URL ou une addresse ip pour traceroute.", nargs="?", default="8.8.8.8")
+    parser.add_argument("-p", "--progressive", action="store_true", help="Affiche les résultats de manière progressive.")
     parser.add_argument("-o", "--output-file", help="Spécifie un fichier pour enregistrer les résultats de traceroute.")
 
     if len(sys.argv) == 1:
