@@ -16,7 +16,7 @@ python TP6.py [cible] [-p] [-o fichier_sortie.txt]
 - **`-o fichier_sortie.txt`** : Option pour enregistrer les résultats dans un fichier.  
 ---
 ### Vidéo de Démonstration  
-- **[Lien vers la vidéo de démonstration]**  
+(https://www.youtube.com/watch?v=6-VAq7lSs7w&ab_channel=Th%C3%A9oMertens)
 
 ---
 
