@@ -25,5 +25,6 @@ Ce script a été optimisé et de bugger grâce à l'IA. L’IA a aidé à :
 - Améliorer la propreté du code.  
 - Optimiser le script.  
 - Debugger le script quand c'était nécessaire.  
+- structure du texte
 
 
